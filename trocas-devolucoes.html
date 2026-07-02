@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trocas e Devoluções Dafiti · João Marcos Marra</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a5c2a;
+    --verde-claro: #e8f4eb;
+    --preto: #0d0d0d;
+    --texto: #1a1a1a;
+    --texto-sec: #555;
+    --texto-leve: #888;
+    --borda: #e0e0e0;
+    --fundo: #f9f9f7;
+    --branco: #fff;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-leve);
+    text-decoration: none;
+    margin-bottom: 2rem;
+  }
+  .back-link:hover { color: var(--texto); }
+
+  .hero {
+    background: var(--preto);
+    border-radius: var(--radius);
+    padding: 4rem 3rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    max-width: 580px;
+  }
+  .hero-sub {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.03em;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    margin-bottom: 3.5rem;
+    overflow: hidden;
+  }
+  .meta-item {
+    padding: 1.25rem 1.5rem;
+    border-right: 1px solid var(--borda);
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texto-leve);
+    margin-bottom: 6px;
+  }
+  .meta-val {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto);
+  }
+
+  .section { margin-bottom: 4rem; }
+
+  .section-eyebrow {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--verde);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--texto);
+    margin-bottom: 1rem;
+    line-height: 1.35;
+  }
+  .section p {
+    font-size: 15px;
+    color: var(--texto-sec);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+    font-family: 'Georgia', serif;
+  }
+
+  .img-block {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--borda);
+    overflow: hidden;
+    margin-top: 1.25rem;
+    background: var(--branco);
+  }
+  .img-block img { width: 100%; display: block; }
+
+  .desafios-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+  .desafio-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    line-height: 1.5;
+  }
+  .desafio-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--verde);
+    min-width: 18px;
+    padding-top: 2px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 1.25rem 0;
+  }
+  .process-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .process-icon { font-size: 20px; margin-bottom: 8px; }
+  .process-title {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .process-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    color: var(--texto-sec);
+    line-height: 1.55;
+  }
+
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+    padding: 10px 18px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .ext-link:hover { border-color: var(--verde); }
+  .ext-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .side-note {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--verde);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  /* ANÁLISE DE DADOS */
+  .cenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .cenario-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .cenario-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--verde);
+    margin-bottom: 0.5rem;
+  }
+  .cenario-titulo {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+  .cenario-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    color: var(--texto-sec);
+    line-height: 1.55;
+  }
+
+  /* DESK RESEARCH */
+  .desk-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+  .desk-stat {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .desk-num {
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: var(--verde);
+    line-height: 1;
+    min-width: 70px;
+    padding-top: 2px;
+  }
+  .desk-texto {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    line-height: 1.6;
+  }
+  .desk-fonte {
+    font-size: 11px;
+    color: var(--texto-leve);
+    margin-top: 3px;
+  }
+
+  /* LEVANTAMENTO QUANT */
+  .quant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .quant-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .quant-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texto-leve);
+    margin-bottom: 0.75rem;
+  }
+  .quant-bar-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .quant-bar-item { display: flex; flex-direction: column; gap: 3px; }
+  .quant-bar-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    color: var(--texto-sec);
+    display: flex;
+    justify-content: space-between;
+  }
+  .quant-bar-label span {
+    font-size: 10px;
+    color: var(--texto-leve);
+  }
+  .quant-bar-track {
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .quant-bar-fill {
+    height: 100%;
+    background: var(--verde);
+    border-radius: 3px;
+  }
+
+  /* JORNADAS */
+  .jornada-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .jornada-card {
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    overflow: hidden;
+    background: var(--branco);
+  }
+  .jornada-card img { width: 100%; display: block; }
+  .jornada-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--texto-sec);
+    padding: 8px 12px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* BENCH */
+  .bench-empresas {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .bench-tag {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    color: var(--texto-sec);
+    background: var(--branco);
+  }
+
+  /* PROPOSTAS */
+  .propostas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+  .proposta-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    line-height: 1.5;
+  }
+  .proposta-icon { font-size: 16px; flex-shrink: 0; padding-top: 1px; }
+  .proposta-implementada {
+    border-left: 3px solid var(--verde);
+  }
+  .proposta-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--verde);
+    background: var(--verde-claro);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* GANHOS */
+  .ganhos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .ganho-card {
+    background: var(--preto);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .ganho-title {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+  .ganho-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .ganho-list li {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .ganho-list li::before { content: '·'; position: absolute; left: 0; color: rgba(255,255,255,0.4); }
+
+  /* RESULTADO */
+  .results-block {
+    background: var(--preto);
+    border-radius: var(--radius);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    margin-top: 1.25rem;
+  }
+  .result-num {
+    font-family: 'Georgia', serif;
+    font-size: 56px;
+    font-weight: normal;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .result-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+  }
+  .back-link:hover { color: var(--verde); }
+
+  .footer {
+    text-align: center;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--texto-leve);
+    padding-top: 2rem;
+    border-top: 1px solid var(--borda);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 640px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta-item { border-right: none; border-bottom: 1px solid var(--borda); }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .desafios-grid { grid-template-columns: 1fr; }
+    .cenario-grid { grid-template-columns: 1fr; }
+    .quant-grid { grid-template-columns: 1fr; }
+    .jornada-grid { grid-template-columns: 1fr; }
+    .ganhos-grid { grid-template-columns: 1fr; }
+    .propostas-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+    .result-num { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <a href="index.html" class="back-link">&larr; Voltar ao portfólio</a>
+
+  <a class="back-link" href="index.html">
+    ← Voltar ao portfólio
+  </a>
+
+  <div class="hero">
+    <div class="hero-tag">Case de portfólio · Service Design</div>
+    <h1>Trocas e devoluções: redesenho do processo de pós-venda</h1>
+    <p class="hero-sub">Dafiti Group &nbsp;·&nbsp; 2022 &nbsp;·&nbsp; E-commerce · Pós-venda</p>
+  </div>
+
+  <div class="meta">
+    <div class="meta-item">
+      <div class="meta-label">Papel</div>
+      <div class="meta-val">Service Designer</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Setor</div>
+      <div class="meta-val">E-commerce</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Método</div>
+      <div class="meta-val">Discovery multimétodo</div>
+    </div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <div class="section">
+    <div class="section-eyebrow">Contexto e desafio</div>
+    <h2>Um processo de pós-venda que gerava mais problemas do que soluções</h2>
+    <p>O projeto foi iniciado com o objetivo de compreender as principais dificuldades enfrentadas pelos clientes da Dafiti no processo de trocas e devoluções. A análise inicial dos índices de reclamações na central de atendimento e no Reclame Aqui revelou que esse processo era responsável pelo maior volume de contatos e insatisfações dos clientes.</p>
+    <p>Diante desse cenário, conduzi um discovery aprofundado para entender as causas raiz dos problemas, tanto do ponto de vista do cliente quanto dos processos internos da operação.</p>
+  </div>
+
+  <!-- DESAFIOS -->
+  <div class="section">
+    <div class="section-eyebrow">Desafios identificados</div>
+    <h2>8 pontos críticos mapeados no processo</h2>
+    <div class="desafios-grid">
+      <div class="desafio-card"><div class="desafio-num">01</div>Falta de visibilidade do processo de trocas e devoluções para o cliente.</div>
+      <div class="desafio-card"><div class="desafio-num">02</div>Falta de padronização nas solicitações de trocas e devoluções.</div>
+      <div class="desafio-card"><div class="desafio-num">03</div>Divergências entre as jornadas do aplicativo e do site.</div>
+      <div class="desafio-card"><div class="desafio-num">04</div>Custo de devolução mais alto do que o necessário.</div>
+      <div class="desafio-card"><div class="desafio-num">05</div>Documentação interna desatualizada do processo.</div>
+      <div class="desafio-card"><div class="desafio-num">06</div>Falta de informações dos transportadores para a empresa.</div>
+      <div class="desafio-card"><div class="desafio-num">07</div>Processo de reembolso percebido de forma aleatória pelo cliente.</div>
+      <div class="desafio-card"><div class="desafio-num">08</div>Resgate de vales com processo demorado e baixa visibilidade no app e site.</div>
+    </div>
+  </div>
+
+  <!-- PROCESSO -->
+  <div class="section">
+    <div class="section-eyebrow">Processo de design</div>
+    <h2>Discovery multimétodo para diagnóstico completo</h2>
+    <p>O processo combinou fontes qualitativas e quantitativas para obter uma visão completa do cenário, cruzando a perspectiva do cliente com os dados operacionais internos.</p>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-icon">📊</div>
+        <div class="process-title">Análise de dados</div>
+        <div class="process-desc">Levantamento dos volumes de atendimento na central e reclamações no Reclame Aqui para identificar os principais pontos de dor.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🗺️</div>
+        <div class="process-title">Desenho de jornadas</div>
+        <div class="process-desc">Mapeamento de 4 macro-jornadas: Solicitação, Postagem, Coleta e Voucher, considerando ponto de contato, dores, experiência e esforço do cliente.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🔍</div>
+        <div class="process-title">Benchmarking</div>
+        <div class="process-desc">Experiência prática de devolução em empresas referência do setor para identificar estratégias aplicáveis ao contexto da Dafiti.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">⚡</div>
+        <div class="process-title">Lightning Decision Jam</div>
+        <div class="process-desc">Sessões estruturadas com membros-chave da equipe para definição de desafios, geração de ideias e seleção das melhores soluções.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">📋</div>
+        <div class="process-title">Desk Research</div>
+        <div class="process-desc">Pesquisa exploratória em relatórios, artigos e publicações sobre melhores práticas em trocas e devoluções no e-commerce.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">💰</div>
+        <div class="process-title">Levantamento quantitativo</div>
+        <div class="process-desc">Identificação do volume de recursos financeiros dedicados ao processo, incluindo custos logísticos e oportunidades de redução.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANÁLISE DE DADOS -->
+  <div class="section">
+    <div class="section-eyebrow">Análise de dados</div>
+    <h2>Diagnóstico do cenário operacional</h2>
+    <p>A análise dos dados internos de atendimento e reclamações revelou três dimensões críticas do processo, que orientaram as prioridades do redesenho.</p>
+    <div class="cenario-grid">
+      <div class="cenario-card">
+        <div class="cenario-label">Canal de atendimento</div>
+        <div class="cenario-titulo">Autoatendimento era o principal ponto de entrada</div>
+        <div class="cenario-desc">A grande maioria das solicitações chegava pelo autoatendimento digital, com volume expressivamente maior do que pelo SAC humano, indicando que o cliente tentava se resolver sozinho antes de buscar ajuda.</div>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-label">Forma de devolução</div>
+        <div class="cenario-titulo">Estorno e vale troca concentravam a maior parte dos casos</div>
+        <div class="cenario-desc">O estorno no cartão de crédito era a forma de devolução mais solicitada, seguida pelo vale troca. Reembolso em conta e troca por produto apareciam com volumes menores.</div>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-label">Logística</div>
+        <div class="cenario-titulo">Postagem pelos Correios dominava o processo de retorno</div>
+        <div class="cenario-desc">Mais de três quartos das devoluções eram feitas via postagem pelos Correios. A coleta em domicílio representava parcela pequena, e o Devolve Fácil era praticamente irrelevante no mix.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESK RESEARCH -->
+  <div class="section">
+    <div class="section-eyebrow">Desk Research</div>
+    <h2>O que o mercado mostra sobre trocas e devoluções</h2>
+    <p>A pesquisa exploratória revelou que o processo de pós-venda tem impacto direto na decisão de recompra e no ticket médio dos clientes, tornando a melhoria desse processo uma alavanca estratégica de negócio.</p>
+    <div class="desk-grid">
+      <div class="desk-stat">
+        <div class="desk-num">67%</div>
+        <div class="desk-texto">
+          dos compradores consultam a política de troca e devolução da empresa antes de realizar uma compra online.
+          <div class="desk-fonte">Pesquisa de mercado</div>
+        </div>
+      </div>
+      <div class="desk-stat">
+        <div class="desk-num">92%</div>
+        <div class="desk-texto">
+          das pessoas voltariam a comprar de uma empresa após uma experiência positiva de troca ou devolução.
+          <div class="desk-fonte">Relatório Ebit</div>
+        </div>
+      </div>
+      <div class="desk-stat">
+        <div class="desk-num">+30%</div>
+        <div class="desk-texto">
+          de todas as compras online acabam em trocas ou devoluções, tornando o processo de pós-venda uma etapa crítica da jornada.
+          <div class="desk-fonte">nShift Return</div>
+        </div>
+      </div>
+      <div class="desk-stat">
+        <div class="desk-num">357%</div>
+        <div class="desk-texto">
+          a mais gastam os clientes em lojas online que oferecem trocas gratuitas, comparado a lojas que não oferecem.
+          <div class="desk-fonte">Pesquisa de mercado</div>
+        </div>
+      </div>
+      <div class="desk-stat">
+        <div class="desk-num">90%</div>
+        <div class="desk-texto">
+          dos clientes de e-commerce não voltam a comprar em uma loja que não ofereça um processo de trocas e devoluções fácil e simplificado.
+          <div class="desk-fonte">Pesquisa de mercado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVANTAMENTO QUANTITATIVO -->
+  <div class="section">
+    <div class="section-eyebrow">Levantamento quantitativo</div>
+    <h2>Distribuição do processo por canal e forma</h2>
+    <p>O levantamento quantitativo permitiu mapear como o processo de trocas e devoluções se distribuía entre os diferentes canais de atendimento, formas de devolução e modalidades logísticas, identificando onde estava concentrado o maior custo e esforço operacional.</p>
+    <div class="quant-grid">
+      <div class="quant-card">
+        <div class="quant-label">Canal de atendimento</div>
+        <div class="quant-bar-wrap">
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Autoatendimento <span>maior volume</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">SAC <span>menor volume</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:15%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="quant-card">
+        <div class="quant-label">Forma de devolução</div>
+        <div class="quant-bar-wrap">
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Estorno <span>predominante</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:64%"></div></div>
+          </div>
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Vale Troca <span>segundo maior</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:36%"></div></div>
+          </div>
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Troca / Reembolso <span>menor volume</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:17%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="quant-card">
+        <div class="quant-label">Forma de logística</div>
+        <div class="quant-bar-wrap">
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Postagem Correios <span>predominante</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:77%"></div></div>
+          </div>
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Coleta em domicílio <span>segundo maior</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:22%"></div></div>
+          </div>
+          <div class="quant-bar-item">
+            <div class="quant-bar-label">Devolve Fácil <span>expressão mínima</span></div>
+            <div class="quant-bar-track"><div class="quant-bar-fill" style="width:1%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JORNADAS -->
+  <div class="section">
+    <div class="section-eyebrow">Jornadas do cliente</div>
+    <h2>4 macro-jornadas mapeadas</h2>
+    <div class="side-note">
+      Cada macro-jornada foi estruturada com ponto de contato, como acontece, dores, experiência emocional, esforço e insights, cobrindo todo o processo de trocas e devoluções da Dafiti.
+    </div>
+    <a class="ext-link" href="https://miro.com/app/board/uXjVH_2lTfk=/?share_link_id=130736156430" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Ver jornadas completas no Miro
+    </a>
+  </div>
+
+  <!-- LDJ -->
+  <div class="section">
+    <div class="section-eyebrow">Lightning Decision Jam</div>
+    <h2>Cocriação de soluções com stakeholders</h2>
+    <p>As sessões de Lightning Decision Jam reuniram membros-chave da equipe em um processo estruturado de definição do desafio, geração de ideias, avaliação e seleção das melhores soluções para o redesenho do processo.</p>
+    <div class="img-block">
+      <img src="ldj.jpg" alt="Lightning Decision Jam" />
+    </div>
+  </div>
+
+  <!-- BENCHMARKING -->
+  <div class="section">
+    <div class="section-eyebrow">Benchmarking</div>
+    <h2>Referências do mercado para o redesenho</h2>
+    <p>A análise comparativa incluiu experiências práticas de devolução nas principais referências do setor, identificando estratégias e abordagens aplicáveis ao contexto da Dafiti.</p>
+    <div class="bench-empresas">
+      <span class="bench-tag">Magazine Luiza</span>
+      <span class="bench-tag">Mercado Livre</span>
+      <span class="bench-tag">OQVestir</span>
+      <span class="bench-tag">Renner</span>
+    </div>
+    <a class="ext-link" href="https://miro.com/app/board/uXjVH_2lTfk=/?share_link_id=137290374785" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Ver benchmarking completo no Miro
+    </a>
+  </div>
+
+  <!-- PROPOSTAS -->
+  <div class="section">
+    <div class="section-eyebrow">Propostas</div>
+    <h2>Iniciativas geradas a partir do diagnóstico</h2>
+    <p>As propostas foram priorizadas com os stakeholders e organizadas em iniciativas de curto e médio prazo, com foco em reduzir o esforço do cliente e o custo operacional do processo. As marcadas como implementadas foram aprovadas e executadas.</p>
+    <div class="propostas-grid">
+      <div class="proposta-card">
+        <div class="proposta-icon">📦</div>
+        Permitir devolver mais de um produto do mesmo pedido na mesma solicitação.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">📬</div>
+        Informar o código de postagem em diversos canais para o cliente: e-mail, WhatsApp e menu Dafiti.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">🧾</div>
+        Criar página com extrato de vales para o cliente acompanhar seu saldo.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">📖</div>
+        Criar processo de orientação ao cliente com FAQ, vídeos e passo a passo do processo de devolução.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">📄</div>
+        Enviar Manual de Trocas e Devoluções junto ao pedido, em papel reciclável.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">📅</div>
+        Permitir agendamento do dia da coleta pelo cliente.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">📍</div>
+        Apresentar pontos de devolução fácil por geolocalização.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">🔄</div>
+        Substituir postagem pelos Correios por serviço de devolução fácil.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">💬</div>
+        Sinalizar movimentações via WhatsApp: postagem, coleta, chegada ao CD e liberação do vale.
+      </div>
+      <div class="proposta-card">
+        <div class="proposta-icon">🔗</div>
+        Unificar saldo de vales do cliente automaticamente, sem necessidade de contato com o SAC.
+      </div>
+    </div>
+  </div>
+
+  <!-- GANHOS -->
+  <div class="section">
+    <div class="section-eyebrow">Ganhos projetados</div>
+    <h2>Impacto esperado com o redesenho</h2>
+    <p>O redesenho foi estruturado para gerar impacto em quatro frentes, combinando redução de custo operacional com melhoria da experiência do cliente.</p>
+    <div class="ganhos-grid">
+      <div class="ganho-card">
+        <div class="ganho-title">Redução de volume de atendimentos</div>
+        <ul class="ganho-list">
+          <li>Solicitação de devolução</li>
+          <li>Status de devolução</li>
+          <li>Verificação de coleta</li>
+          <li>Solicitação de vales</li>
+        </ul>
+      </div>
+      <div class="ganho-card">
+        <div class="ganho-title">Redução no custo de devolução por item</div>
+        <ul class="ganho-list">
+          <li>Substituição dos Correios por serviço de coleta dedicado</li>
+          <li>Economia projetada de aproximadamente R$ 747 mil</li>
+        </ul>
+      </div>
+      <div class="ganho-card">
+        <div class="ganho-title">Aumento no volume de conversão de vales</div>
+        <ul class="ganho-list">
+          <li>Unificação de saldo de vales</li>
+          <li>Página de extrato de vales</li>
+          <li>Maior visibilidade para o cliente</li>
+        </ul>
+      </div>
+      <div class="ganho-card">
+        <div class="ganho-title">Aumento no volume de retenção de clientes</div>
+        <ul class="ganho-list">
+          <li>Processo mais simples e transparente</li>
+          <li>Comunicação proativa via WhatsApp</li>
+          <li>Melhor experiência pós-venda</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="section">
+    <div class="section-eyebrow">Resultado</div>
+    <h2>Impacto financeiro projetado</h2>
+    <p>O redesenho do processo de trocas e devoluções gerou uma projeção de economia significativa para a operação da Dafiti, além de impacto qualitativo na experiência do cliente e na retenção.</p>
+    <div class="results-block">
+      <div class="result-num">R$ 800 mil</div>
+      <div class="result-desc">de economia projetada ao ano, a partir do redesenho focado na redução de custos logísticos e na melhoria da experiência de pós-venda</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    João Marcos Marra &nbsp;·&nbsp; Service Designer &nbsp;·&nbsp; 2024
+  </div>
+
+</div>
+</body>
+</html>

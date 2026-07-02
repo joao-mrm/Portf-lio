@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio · João Marcos Marra · Service Designer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a5c2a;
+    --verde-claro: #e8f4eb;
+    --texto: #1a1a1a;
+    --texto-sec: #555;
+    --texto-leve: #888;
+    --borda: #e0e0e0;
+    --fundo: #f9f9f7;
+    --branco: #fff;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  .hero {
+    background: var(--verde);
+    border-radius: var(--radius);
+    padding: 4rem 3rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    max-width: 600px;
+  }
+  .hero-sub {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.03em;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    margin-bottom: 3.5rem;
+    overflow: hidden;
+  }
+  .meta-item { padding: 1.25rem 1.5rem; border-right: 1px solid var(--borda); }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texto-leve);
+    margin-bottom: 6px;
+  }
+  .meta-val {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto);
+  }
+
+  .section { margin-bottom: 4rem; }
+
+  .section-eyebrow {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--verde);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--texto);
+    margin-bottom: 1rem;
+    line-height: 1.35;
+  }
+  .section h3 {
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    font-weight: normal;
+    color: var(--texto);
+    margin-bottom: 0.5rem;
+  }
+  .section p {
+    font-size: 15px;
+    color: var(--texto-sec);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+    font-family: 'Georgia', serif;
+  }
+
+  .side-note {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--verde);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .pergunta-box {
+    background: var(--verde);
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .pergunta-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 10px;
+  }
+  .pergunta-txt {
+    font-family: 'Georgia', serif;
+    font-size: 19px;
+    color: #fff;
+    line-height: 1.45;
+  }
+
+  /* METODOLOGIA */
+  .metodo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 1.25rem;
+  }
+  .metodo-list {
+    list-style: none;
+  }
+  .metodo-list li {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    padding: 8px 0 8px 20px;
+    border-bottom: 1px solid var(--borda);
+    position: relative;
+  }
+  .metodo-list li:last-child { border-bottom: none; }
+  .metodo-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 15px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+
+  /* PILARES */
+  .pilares-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .pilar-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .pilar-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pilar-titulo {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--verde);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pilar-pergunta {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13.5px;
+    color: var(--texto);
+    font-weight: 500;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .pilar-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--texto-leve);
+    line-height: 1.5;
+  }
+
+  .entrevistados-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  /* ATORES */
+  .atores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 1.25rem;
+  }
+  .ator-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+  }
+  .ator-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ator-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .av-produtor { background: #8a4a1f; }
+  .av-parceiro { background: #1a5c2a; }
+  .av-acr { background: #1a6ca8; }
+  .av-agencia { background: #a1315e; }
+  .ator-nome {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--texto);
+  }
+  .ator-contexto {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-leve);
+  }
+  .ator-list {
+    list-style: none;
+  }
+  .ator-list li {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    color: var(--texto-sec);
+    padding: 5px 0 5px 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .ator-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--texto-leve);
+  }
+
+  /* ECOSSISTEMA */
+  .ecossistema {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 1.25rem;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.5rem 1.25rem;
+  }
+  .eco-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .eco-col-titulo {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texto-leve);
+    text-align: center;
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borda);
+  }
+  .eco-chip {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11.5px;
+    color: var(--texto-sec);
+    text-align: center;
+  }
+  .eco-chip.destaque {
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-weight: 600;
+    border-color: var(--verde);
+  }
+
+  /* JORNADA AS IS - FLUXO */
+  .fluxo-titulo {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+    margin: 1.5rem 0 0.75rem;
+  }
+  .fluxo-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .fluxo-step {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--verde);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--texto);
+    white-space: nowrap;
+  }
+  .fluxo-arrow {
+    color: var(--texto-leve);
+    font-size: 14px;
+  }
+  .fluxo-destaque {
+    border-left-color: #a1315e;
+    background: #fbe8ef;
+  }
+
+  /* OPORTUNIDADES DETALHADAS */
+  .oportunidade-block {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    margin-top: 1.5rem;
+  }
+  .oport-tag-top {
+    display: inline-block;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    margin-bottom: 10px;
+  }
+  .oportunidade-block h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+  .oport-sub-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-leve);
+    margin: 14px 0 6px;
+  }
+  .oport-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 10px;
+  }
+  .oport-list {
+    list-style: none;
+  }
+  .oport-list li {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    color: var(--texto-sec);
+    padding: 6px 0 6px 16px;
+    position: relative;
+    line-height: 1.55;
+    border-bottom: 1px solid var(--borda);
+  }
+  .oport-list li:last-child { border-bottom: none; }
+  .oport-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--verde);
+  }
+  .oport-list.solucao li::before { color: #1a6ca8; }
+
+  .fase-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .fase-tag {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    color: var(--texto-sec);
+    background: var(--branco);
+  }
+
+  .figma-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+    padding: 10px 18px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: 500;
+    transition: border-color 0.2s;
+  }
+  .figma-link:hover { border-color: var(--verde); }
+  .figma-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .tobe-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 1.25rem;
+  }
+  .tobe-stage-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+  }
+  .tobe-stage-titulo {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--verde);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tobe-stage-lista {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    color: var(--texto-sec);
+    line-height: 1.8;
+  }
+
+  .expectativa-block {
+    background: var(--verde);
+    border-radius: var(--radius);
+    padding: 2.5rem 2.5rem;
+  }
+  .expectativa-block p {
+    color: rgba(255,255,255,0.85);
+    font-size: 15.5px;
+  }
+  .expectativa-block p:last-child { margin-bottom: 0; }
+  .expectativa-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+  }
+
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+  }
+  .back-link:hover { color: var(--verde); }
+
+  .footer {
+    text-align: center;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--texto-leve);
+    padding-top: 2rem;
+    border-top: 1px solid var(--borda);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 640px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta-item { border-right: none; border-bottom: 1px solid var(--borda); }
+    .metodo-grid { grid-template-columns: 1fr; }
+    .atores-grid { grid-template-columns: 1fr; }
+    .ecossistema { grid-template-columns: 1fr 1fr; }
+    .oport-cols { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <a href="index.html" class="back-link">&larr; Voltar ao portfólio</a>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Case de portfólio · Service Design</div>
+    <h1>Discovery: jornada de propostas externas de crédito rural</h1>
+    <p class="hero-sub">Instituição Financeira Cooperativa &nbsp;·&nbsp; Ecossistema de parceiros rurais &nbsp;·&nbsp; Discovery e cocriação</p>
+  </div>
+
+  <!-- META -->
+  <div class="meta">
+    <div class="meta-item">
+      <div class="meta-label">Papel</div>
+      <div class="meta-val">Service Designer</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Setor</div>
+      <div class="meta-val">Serviços financeiros · Agro</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Método</div>
+      <div class="meta-val">Discovery multimétodo</div>
+    </div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <div class="section">
+    <div class="section-eyebrow">Contexto e desafio</div>
+    <h2>Um ecossistema de parceiros sem jornada estruturada</h2>
+    <p>As propostas externas de crédito agro chegam à cooperativa por meio de uma rede ampla de parceiros rurais, como revendas, concessionárias, armazenadoras, fábricas e sindicatos cerealistas, que atuam diretamente com o produtor antes mesmo do primeiro contato com a agência.</p>
+    <p>Esse ecossistema cresceu de forma orgânica, sem uma jornada estruturada de ponta a ponta. Cada cooperativa, agência e parceiro opera com fluxos, sistemas e critérios próprios, o que gera retrabalho, perda de propostas e dependência excessiva da agência em etapas que poderiam ser resolvidas diretamente com o parceiro rural.</p>
+    <div class="pergunta-box">
+      <div class="pergunta-label">Pergunta de pesquisa</div>
+      <div class="pergunta-txt">Como construir uma jornada de propostas externas que gere mais negócios para o Sicredi?</div>
+    </div>
+  </div>
+
+  <!-- OBJETIVO E MÉTODO -->
+  <div class="section">
+    <div class="section-eyebrow">Objetivo e método</div>
+    <h2>Entender a prática real antes de desenhar a solução</h2>
+    <p>O objetivo foi entender, a partir da prática real de agências e sedes de cooperativas, parceiros e áreas internas do CAS, como as propostas externas de crédito agro são de fato originadas, analisadas e contratadas. Buscamos identificar atritos, variações de fluxo, sistemas utilizados e oportunidades de melhoria para evoluir a jornada de acordo com a realidade de parceiros e cooperativas.</p>
+    <div class="side-note">
+      Para isso, entrevistamos todos os perfis envolvidos na jornada, dos times internos do CAS aos parceiros externos na ponta, garantindo que o desenho da solução partisse da prática real de cada ator e não apenas da visão interna do banco.
+    </div>
+    <div class="metodo-grid">
+      <div>
+        <h3>Metodologia</h3>
+        <ul class="metodo-list">
+          <li>Entrevistas exploratórias com os times do CAS</li>
+          <li>Entrevistas em profundidade com parceiros rurais</li>
+          <li>Entrevistas em profundidade com colaboradores das cooperativas</li>
+          <li>Mapeamento da jornada AS IS</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Entrevistados por perfil</h3>
+        <div class="entrevistados-tags">
+          <span class="fase-tag">CAS</span>
+          <span class="fase-tag">Agência</span>
+          <span class="fase-tag">Sede</span>
+          <span class="fase-tag">Técnico</span>
+          <span class="fase-tag">ACR</span>
+        </div>
+        <p style="margin-top: 12px; font-size: 13px;">Etapas percorridas: mapeamento de fluxos, recrutamento e entrevistas com cooperativas, técnicos, ACRs e especialistas, seguidos da consolidação da jornada AS IS e workshop de cocriação.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PILARES -->
+  <div class="section">
+    <div class="section-eyebrow">Abordagem</div>
+    <h2>Três pilares de trabalho</h2>
+    <div class="pilares-grid">
+      <div class="pilar-card">
+        <div class="pilar-num">1</div>
+        <div>
+          <div class="pilar-titulo">Mapeamento</div>
+          <div class="pilar-pergunta">O que existe hoje que serve de base para o futuro?</div>
+          <div class="pilar-desc">Sistemas e seus fluxos, conhecimento interno das áreas, ecossistema da jornada e stakeholders.</div>
+        </div>
+      </div>
+      <div class="pilar-card">
+        <div class="pilar-num">2</div>
+        <div>
+          <div class="pilar-titulo">Pesquisa</div>
+          <div class="pilar-pergunta">Qual a percepção dos usuários sobre a jornada e suas dores?</div>
+          <div class="pilar-desc">Entrevistas em profundidade, construção da jornada AS IS, identificação de dores e oportunidades.</div>
+        </div>
+      </div>
+      <div class="pilar-card">
+        <div class="pilar-num">3</div>
+        <div>
+          <div class="pilar-titulo">Cocriação</div>
+          <div class="pilar-pergunta">Como construímos juntos uma solução que resolva o problema?</div>
+          <div class="pilar-desc">Workshop de solução e priorização, prototipação e refinamento com times técnicos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATORES -->
+  <div class="section">
+    <div class="section-eyebrow">Atores da jornada</div>
+    <h2>Quatro perfis, quatro lógicas diferentes</h2>
+    <p>O mapeamento revelou um ecossistema com lógicas e necessidades distintas entre si, exigindo uma jornada que funcione para perfis com níveis de autonomia e conhecimento muito diferentes.</p>
+    <div class="atores-grid">
+      <div class="ator-card">
+        <div class="ator-header">
+          <div class="ator-avatar av-produtor">PR</div>
+          <div>
+            <div class="ator-nome">Produtor</div>
+            <div class="ator-contexto">Externo</div>
+          </div>
+        </div>
+        <ul class="ator-list">
+          <li>Pode ser associado ou não associado</li>
+          <li>Geralmente ansioso para saber o andamento da proposta</li>
+          <li>Pouco conhecimento sobre linhas, produtos e documentação exigida, sendo muito dependente da figura do parceiro rural</li>
+        </ul>
+      </div>
+      <div class="ator-card">
+        <div class="ator-header">
+          <div class="ator-avatar av-parceiro">PR</div>
+          <div>
+            <div class="ator-nome">Parceiro Rural</div>
+            <div class="ator-contexto">Externo</div>
+          </div>
+        </div>
+        <ul class="ator-list">
+          <li>Conhece profundamente os dados para o crédito agro e contribui diretamente na coleta de informações do associado para inclusão e atualização cadastral</li>
+          <li>Faz visitas e também atende em escritório próprio ou de terceiros</li>
+        </ul>
+      </div>
+      <div class="ator-card">
+        <div class="ator-header">
+          <div class="ator-avatar av-acr">AC</div>
+          <div>
+            <div class="ator-nome">Parceiro ACR</div>
+            <div class="ator-contexto">Externo</div>
+          </div>
+        </div>
+        <ul class="ator-list">
+          <li>Revendas, concessionárias, armazenadoras, sindicatos e associações que atuam diretamente com as propostas externas</li>
+          <li>Trabalham para diferentes marcas e diferentes instituições financeiras, com forte atuação em feiras</li>
+        </ul>
+      </div>
+      <div class="ator-card">
+        <div class="ator-header">
+          <div class="ator-avatar av-agencia">AG</div>
+          <div>
+            <div class="ator-nome">Agência</div>
+            <div class="ator-contexto">Gerente e Assistente de Negócios</div>
+          </div>
+        </div>
+        <ul class="ator-list">
+          <li>Faz o acolhimento das propostas, entende a necessidade e direciona para a melhor linha ou produto</li>
+          <li>Contato direto e contínuo com parceiros, muitas vezes via WhatsApp pessoal</li>
+          <li>Ajustes na proposta nem sempre são percebidos por eles, seguindo um fluxo longo entre técnico, agência, sede e associado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ECOSSISTEMA -->
+  <div class="section">
+    <div class="section-eyebrow">Mapa do ecossistema</div>
+    <h2>Do produtor ao CAS, quatro camadas de relacionamento</h2>
+    <p>O ecossistema conecta atores externos ao Sicredi (produtor e parceiros), a agência, a sede e o CAS, com informações e propostas circulando entre essas camadas em diferentes direções e velocidades.</p>
+    <div class="ecossistema">
+      <div class="eco-col">
+        <div class="eco-col-titulo">Externo</div>
+        <div class="eco-chip destaque">Associado</div>
+        <div class="eco-chip destaque">Parceiro Rural</div>
+        <div class="eco-chip">Revenda / Concessionária</div>
+        <div class="eco-chip">Armazenadora</div>
+        <div class="eco-chip">Fábrica</div>
+        <div class="eco-chip">Sindicato Cerealista</div>
+        <div class="eco-chip">Outras IFs</div>
+      </div>
+      <div class="eco-col">
+        <div class="eco-col-titulo">Agência</div>
+        <div class="eco-chip destaque">Gerente</div>
+        <div class="eco-chip destaque">Assistente</div>
+      </div>
+      <div class="eco-col">
+        <div class="eco-col-titulo">Sede</div>
+        <div class="eco-chip">Administrativo</div>
+        <div class="eco-chip">Analistas</div>
+      </div>
+      <div class="eco-col">
+        <div class="eco-col-titulo">CAS</div>
+        <div class="eco-chip">Time CAS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JORNADA AS IS -->
+  <div class="section">
+    <div class="section-eyebrow">Jornada AS IS</div>
+    <h2>Dois fluxos, uma mesma origem de atrito</h2>
+    <p>A jornada atual varia de acordo com a plataforma usada pelo parceiro e pela cooperativa para acolher a proposta. Identificamos dois fluxos principais, que se diferenciam apenas na ordem das três primeiras etapas, mas convergem para os mesmos gargalos a partir da análise de documentação.</p>
+
+    <div class="fluxo-titulo">Fluxo 1 · Parceiros e cooperativas que utilizam o Digi Agro</div>
+    <div class="fluxo-steps">
+      <span class="fluxo-step">1. Abertura da Proposta</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step fluxo-destaque">2. Análise da Proposta · Agência</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step fluxo-destaque">3. Envio de Documentação</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step">4. Análise Documentação · Cooperativa</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step">5. Fluxo de Operação</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step">6. Aprovação e Liberação do Crédito</span>
+    </div>
+
+    <div class="fluxo-titulo">Fluxo 2 · Parceiros e cooperativas que utilizam outros sistemas</div>
+    <div class="fluxo-steps">
+      <span class="fluxo-step">1. Abertura da Proposta</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step fluxo-destaque">2. Envio de Documentação</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step fluxo-destaque">3. Análise da Proposta · Agência</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step">4. Análise Documentação · Cooperativa</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step">5. Fluxo de Operação</span>
+      <span class="fluxo-arrow">→</span>
+      <span class="fluxo-step">6. Aprovação e Liberação do Crédito</span>
+    </div>
+
+    <div class="side-note" style="margin-top: 1.25rem;">
+      A inversão entre as etapas 2 e 3 já é, em si, um sintoma do problema: sem uma jornada única, cada parceiro aprende o processo à sua própria maneira, o que gera retrabalho e inconsistência entre cooperativas.
+    </div>
+
+    <a class="figma-link" href="https://www.figma.com/board/aFgcvicGmRr3SMhRsYvEYJ/Untitled?node-id=4005-1786&t=92dZpub73omLHKKB-4" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Ver jornada AS IS completa no Figma
+    </a>
+  </div>
+
+  <!-- PROPOSTA TO BE -->
+  <div class="section">
+    <div class="section-eyebrow">Proposta de jornada</div>
+    <h2>Um fluxo sugerido para a jornada ideal</h2>
+    <p>A partir das oportunidades priorizadas no workshop de cocriação, desenhamos uma proposta de jornada TO BE, representando o formato que julgamos ideal para a experiência do parceiro rural. É importante reforçar que se trata de um fluxo sugerido, fruto da visão de solução construída em conjunto no workshop, e não um compromisso de implementação. A viabilidade técnica de cada etapa ainda depende de avaliação dos times responsáveis.</p>
+
+    <div class="fluxo-titulo">Fases mapeadas na proposta</div>
+    <div class="fase-tags">
+      <span class="fase-tag">Abertura do processo</span>
+      <span class="fase-tag">Análise do processo e encaminhamento</span>
+      <span class="fase-tag">Formalização e acompanhamento</span>
+    </div>
+
+    <div class="tobe-stage">
+      <div class="tobe-stage-card">
+        <div class="tobe-stage-titulo">Front stage</div>
+        <div class="tobe-stage-lista">Associado · Parceiro rural</div>
+      </div>
+      <div class="tobe-stage-card">
+        <div class="tobe-stage-titulo">Back stage</div>
+        <div class="tobe-stage-lista">Agência · Sede / Cooperativa · Sistema</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.25rem;">A proposta introduz um motor de critérios que automatiza parte da análise inicial da proposta, reduzindo a dependência da agência nas etapas de abertura e negociação. O fluxo é organizado em momentos como interesse, criação do processo em fase de negociação, análise em duas etapas e contratação, seguidos de formalização e acompanhamento, todos integrados à plataforma Digi Agro.</p>
+
+    <a class="figma-link" href="https://www.figma.com/board/aFgcvicGmRr3SMhRsYvEYJ/Untitled?node-id=4031-5839&t=92dZpub73omLHKKB-4" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Ver proposta completa no Figma
+    </a>
+  </div>
+
+  <!-- OPORTUNIDADES -->
+  <div class="section">
+    <div class="section-eyebrow">Oportunidades priorizadas</div>
+    <h2>Quatro frentes para reduzir atrito e ampliar autonomia</h2>
+    <p>A partir das dores mapeadas nas entrevistas, o workshop de cocriação gerou um conjunto de oportunidades. Quatro delas se destacam por atacar diretamente os pontos de maior atrito na experiência do parceiro rural.</p>
+
+    <div class="oportunidade-block">
+      <span class="oport-tag-top">Abertura da proposta</span>
+      <h3>Otimizar jornada com documentos e validações na abertura da proposta</h3>
+      <p>A abertura de proposta é um dos pontos de maior atrito hoje. A oportunidade está em explorar formas de otimizar a expertise dos parceiros durante esse processo, dando-lhes maior autonomia e confiança, e coletando o máximo que o parceiro tem a oferecer desde o começo.</p>
+      <div class="oport-sub-label">Por que isso importa</div>
+      <p style="margin-bottom: 0;">Otimiza o trabalho do parceiro, que já possui a documentação desde a abertura da proposta, agiliza o atendimento para produtores com financiamentos recorrentes, reduz tempo de processamento e ruídos de comunicação, e diminui erros de preenchimento.</p>
+      <div class="oport-cols">
+        <div>
+          <div class="oport-sub-label">Dores conectadas</div>
+          <ul class="oport-list">
+            <li>Parceiros sem autonomia total para abrir proposta no Sicredi</li>
+            <li>Fluxo fragmentado entre várias ferramentas</li>
+            <li>Forte dependência da agência para validar viabilidade, limites e enquadramento</li>
+            <li>Falta de pré-análise acessível na ponta</li>
+          </ul>
+        </div>
+        <div>
+          <div class="oport-sub-label">Propostas de solução</div>
+          <ul class="oport-list solucao">
+            <li>Jornada única, integrando criação da proposta, checklist e envio de documentos em um único fluxo</li>
+            <li>Checklist com validações automatizadas junto da criação da proposta</li>
+            <li>Parceiros com financiamentos recorrentes abrem a proposta diretamente, sem 1ª etapa de aprovação</li>
+            <li>OCR para preenchimento de campos a partir dos documentos enviados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="oportunidade-block">
+      <span class="oport-tag-top">Abertura da proposta</span>
+      <h3>Permitir aos parceiros rurais autonomia e efetividade na negociação com o associado</h3>
+      <p>A oportunidade está em dar maior autonomia aos parceiros rurais no atendimento, fornecendo as ferramentas necessárias para avaliar se o associado está apto ao crédito e quais condições podem ser oferecidas durante a negociação.</p>
+      <div class="oport-sub-label">Por que isso importa</div>
+      <p style="margin-bottom: 0;">Aumenta o papel do parceiro rural como parceiro de negócio, diminui a dependência da agência e o tempo de atendimento, evita a perda do timing da negociação e reduz a carga de trabalho do gerente de negócio.</p>
+      <div class="oport-cols">
+        <div>
+          <div class="oport-sub-label">Dores conectadas</div>
+          <ul class="oport-list">
+            <li>Forte dependência da agência para validar viabilidade, limites e cadastro atualizado</li>
+            <li>Falta de pré-análise acessível na ponta</li>
+            <li>Baixa adesão das cooperativas ao uso de propostas externas</li>
+            <li>Produtor e parceiro dependem da agência para praticamente tudo</li>
+          </ul>
+        </div>
+        <div>
+          <div class="oport-sub-label">Propostas de solução</div>
+          <ul class="oport-list solucao">
+            <li>Simulação prévia com limites disponíveis, linhas e condições gerais</li>
+            <li>Pré-análise cadastral dentro da plataforma, cobrindo elegibilidade e bloqueios</li>
+            <li>Exibição das linhas de crédito e recursos disponíveis, quando permitido</li>
+            <li>Processo de abertura e acompanhamento de conta para não cooperados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="oportunidade-block">
+      <span class="oport-tag-top">Abertura da proposta</span>
+      <h3>Fornecer ferramentas para gerar negócio proativamente</h3>
+      <p>O modelo de trabalho dos parceiros costuma ser mais reativo, mas não por falta de vontade. Com as ferramentas e dados corretos, os parceiros poderiam se munir de insumos suficientes para buscar produtores e gerar negócio de forma proativa.</p>
+      <div class="oport-sub-label">Por que isso importa</div>
+      <p style="margin-bottom: 0;">Aumenta o papel do parceiro rural como parceiro de negócio e valoriza seu trabalho, mostra ao associado que a cooperativa pensa nele, e gera mais negócio a partir da vivência do parceiro com os produtores.</p>
+      <div class="oport-cols">
+        <div>
+          <div class="oport-sub-label">Dores conectadas</div>
+          <ul class="oport-list">
+            <li>Parceiros sem autonomia total para abrir proposta no Sicredi</li>
+            <li>Canal para técnicos de investimento ainda inexistente, apesar de demanda antiga</li>
+            <li>Investimentos sem opção de proposta para contratação externa</li>
+          </ul>
+        </div>
+        <div>
+          <div class="oport-sub-label">Propostas de solução</div>
+          <ul class="oport-list solucao">
+            <li>Ampliar o papel do parceiro rural em CPR e investimentos</li>
+            <li>Alertas de novas linhas de crédito para criar demanda proativa</li>
+            <li>Cruzamento de dados de atividades do processo atual com oportunidades de crédito</li>
+            <li>Incentivar cooperativas a habilitarem o envio de propostas por parceiros rurais</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="oportunidade-block">
+      <span class="oport-tag-top">Envio de documentação</span>
+      <h3>Guiar processo de documentação e criar armazenamento próprio</h3>
+      <p>Frequentemente os parceiros possuem estrutura própria de armazenamento e gestão de documentos dos produtores, com acesso melhor do que o da própria agência. É possível aproveitar essa organização para criar uma gestão de documentos própria do Sicredi, integrada às plataformas e facilitando o preenchimento de propostas.</p>
+      <div class="oport-sub-label">Por que isso importa</div>
+      <p style="margin-bottom: 0;">Reutiliza documentos já adquiridos em propostas anteriores, centraliza o armazenamento, desonera o produtor do reenvio repetido de documentos e otimiza negócios com checklists parecidos.</p>
+      <div class="oport-cols">
+        <div>
+          <div class="oport-sub-label">Dores conectadas</div>
+          <ul class="oport-list">
+            <li>Trabalho pesado de documentação recai sobre o parceiro rural</li>
+            <li>Checklists aprendidos na prática, sem orientação clara por sistema</li>
+            <li>Múltiplos canais de envio, entre sistema, e-mail e físico</li>
+          </ul>
+        </div>
+        <div>
+          <div class="oport-sub-label">Propostas de solução</div>
+          <ul class="oport-list solucao">
+            <li>Histórico único de documentação para operações futuras, com armazenamento em nuvem própria do Sicredi</li>
+            <li>Lista de verificação inteligente com upload guiado de documentos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACTO E ENTREGAS -->
+  <div class="section">
+    <div class="section-eyebrow">Impacto e entregas</div>
+    <h2>Do discovery ao roadmap</h2>
+    <div class="expectativa-block">
+      <div class="expectativa-label">Entrega gerada</div>
+      <p>O discovery e o workshop de cocriação geraram, como entrega concreta, o roadmap de produto e tecnologia que orientou a priorização das iniciativas de crédito agro nos trimestres seguintes, conectando as oportunidades mapeadas na pesquisa diretamente ao planejamento dos times de produto e tecnologia.</p>
+      <div class="expectativa-label" style="margin-top: 20px;">Status da implementação</div>
+      <p>A implementação das oportunidades priorizadas ainda está em andamento, seguindo o roadmap definido a partir deste trabalho.</p>
+      <p>O objetivo central segue sendo aumentar o volume de propostas externas enviadas pelos parceiros rurais, reduzindo a dependência da agência nas etapas iniciais da jornada e tornando o Sicredi mais competitivo frente a outras instituições financeiras presentes no ponto de venda do produtor.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    João Marcos Marra &nbsp;·&nbsp; Service Designer &nbsp;·&nbsp; 2026
+  </div>
+
+</div>
+</body>
+</html>

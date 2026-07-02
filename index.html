@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>João Marcos Marra · Service Designer</title>
+<meta name="description" content="Portfolio de João Marcos Marra, Service Designer com 11 anos de experiência em Customer Experience, mapeamento de jornadas e design de serviços." />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a5c2a;
+    --verde-claro: #e8f4eb;
+    --acento: #b8763f;
+    --texto: #1a1a1a;
+    --texto-sec: #555;
+    --texto-leve: #888;
+    --borda: #e0e0e0;
+    --fundo: #f9f9f7;
+    --branco: #fff;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  a { color: inherit; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(249,249,247,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--verde); }
+
+  /* HERO */
+  .hero {
+    background: var(--verde);
+    border-radius: var(--radius);
+    padding: 4.5rem 3rem;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 20%;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    position: relative;
+  }
+  .hero-text { flex: 1; min-width: 0; }
+  .hero-photo {
+    flex-shrink: 0;
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.25);
+    position: relative;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.75rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Georgia', serif;
+    font-size: 40px;
+    font-weight: normal;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+    max-width: 620px;
+    position: relative;
+  }
+  .hero p.hero-lead {
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    color: rgba(255,255,255,0.82);
+    max-width: 520px;
+    margin-bottom: 2.25rem;
+    position: relative;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .btn {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    padding: 0.7rem 1.35rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-primary {
+    background: #fff;
+    color: var(--verde);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+
+  /* META / CONTACT STRIP */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    margin-bottom: 4rem;
+    overflow: hidden;
+  }
+  .meta-item {
+    padding: 1.25rem 1.5rem;
+    border-right: 1px solid var(--borda);
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texto-leve);
+    margin-bottom: 6px;
+  }
+  .meta-val {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--texto);
+  }
+  .meta-val a { text-decoration: none; }
+  .meta-val a:hover { color: var(--verde); }
+
+  .section { margin-bottom: 5rem; }
+
+  .section-eyebrow {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--verde);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 26px;
+    font-weight: normal;
+    color: var(--texto);
+    margin-bottom: 1.25rem;
+    line-height: 1.35;
+  }
+  .section p {
+    font-size: 15px;
+    color: var(--texto-sec);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    font-family: 'Georgia', serif;
+    max-width: 680px;
+  }
+
+  /* RESULTS STRIP (about section) */
+  .results-block {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .result-item {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.25rem;
+  }
+  .result-num {
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: var(--verde);
+    margin-bottom: 0.4rem;
+  }
+  .result-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    color: var(--texto-sec);
+    line-height: 1.5;
+  }
+
+  /* COMPETENCIES */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .chip {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    color: var(--verde);
+    background: var(--verde-claro);
+    padding: 0.5rem 0.95rem;
+    border-radius: 20px;
+  }
+
+  /* CASE GRID */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .case-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--verde);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .case-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(26,92,42,0.12);
+  }
+  .case-body { padding: 1.75rem 1.5rem; }
+  .case-tag {
+    display: inline-block;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--verde);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .case-card h3 {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    font-weight: normal;
+    color: var(--texto);
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+  }
+  .case-card p {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+  .case-arrow {
+    margin-top: 1rem;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--verde);
+  }
+
+  /* TIMELINE (journey motif) */
+  .timeline {
+    position: relative;
+    margin-top: 2.5rem;
+    padding-left: 2rem;
+    border-left: 2px solid var(--verde-claro);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 2.25rem;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--verde);
+    border: 3px solid var(--verde-claro);
+  }
+  .tl-period {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texto-leve);
+    margin-bottom: 0.35rem;
+  }
+  .tl-role {
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    color: var(--texto);
+    margin-bottom: 0.35rem;
+  }
+  .tl-role span {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--texto-sec);
+    font-weight: 400;
+  }
+  .tl-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13.5px;
+    color: var(--texto-sec);
+    line-height: 1.65;
+    max-width: 620px;
+  }
+
+  /* EDUCATION / CERTS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  .list-plain {
+    list-style: none;
+  }
+  .list-plain li {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13.5px;
+    color: var(--texto-sec);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--borda);
+  }
+  .list-plain li:last-child { border-bottom: none; }
+  .list-plain strong {
+    color: var(--texto);
+    font-weight: 500;
+  }
+
+  /* CONTACT / FOOTER */
+  .contact-block {
+    background: var(--verde);
+    border-radius: var(--radius);
+    padding: 3.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-block::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .contact-block h2 {
+    font-family: 'Georgia', serif;
+    font-size: 26px;
+    font-weight: normal;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .contact-block p {
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .contact-cta {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .footer {
+    text-align: center;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--texto-leve);
+    padding: 2.5rem 0 4rem;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.75rem; }
+    .hero h1 { font-size: 30px; }
+    .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 1.75rem; }
+    .hero-photo { width: 96px; height: 96px; }
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta-item { border-right: none; border-bottom: 1px solid var(--borda); }
+    .meta-item:nth-child(2) { border-right: none; }
+    .results-block { grid-template-columns: 1fr 1fr; }
+    .case-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 0; }
+    .contact-block { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-name">João Marcos Marra</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">Portfolio · Service Design</div>
+        <h1>Transformo jornadas complexas em experiências que reduzem fricção e geram resultado de negócio.</h1>
+        <p class="hero-lead">Sou João Marcos Marra, Service Designer com 11 anos de experiência em Customer Experience, discovery e design de serviços em bancos, cooperativas de crédito, seguradoras e e-commerce.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="perfil.jpg" alt="Foto de João Marcos Marra" />
+      </div>
+    </div>
+  </div>
+
+  <!-- META / CONTACT STRIP -->
+  <div class="meta">
+    <div class="meta-item">
+      <div class="meta-label">Papel</div>
+      <div class="meta-val">Senior Service Designer</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Local</div>
+      <div class="meta-val">São Paulo, SP</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">E-mail</div>
+      <div class="meta-val"><a href="mailto:joaomarcos92@hotmail.com">joaomarcos92@hotmail.com</a></div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Telefone</div>
+      <div class="meta-val">(34) 99797-0917</div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <div class="section" id="sobre">
+    <div class="section-eyebrow">Sobre</div>
+    <h2>11 anos conectando a experiência do cliente ao resultado do negócio</h2>
+    <p>Atuo no desenvolvimento de soluções centradas no usuário, melhoria de jornadas, otimização de processos e transformação digital, com foco em experiência do cliente, eficiência operacional e geração de resultado. Já liderei discovery e desenho de jornada ponta a ponta, do mapeamento AS IS ao Service Blueprint, em contextos de múltiplos stakeholders, unindo pesquisa qualitativa e quantitativa a dados de negócio para embasar roadmap.</p>
+    <p>Passei por Sicredi, Dafiti, Sankhya, Algar Tech e Bradesco Seguros, sempre no cruzamento entre CX, Design de Serviços e visão sistêmica de dados.</p>
+
+    <div class="results-block">
+      <div class="result-item">
+        <div class="result-num">18%</div>
+        <div class="result-desc">redução no fluxo de clientes em agências físicas com a nova jornada digital de investimentos</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num">R$800mil</div>
+        <div class="result-desc">economia anual projetada no redesenho do processo de trocas e devoluções</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num">86%→95%</div>
+        <div class="result-desc">evolução do índice de satisfação com a governança de VoC e a iniciativa "Sala do Cliente"</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num">24% / 22%</div>
+        <div class="result-desc">aumento de satisfação e redução de chamados na migração de plataforma</div>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">Service Design</span>
+      <span class="chip">Customer Experience (CX)</span>
+      <span class="chip">Mapeamento de Jornadas</span>
+      <span class="chip">Service Blueprint</span>
+      <span class="chip">Discovery</span>
+      <span class="chip">Design Thinking</span>
+      <span class="chip">Pesquisa Qualitativa</span>
+      <span class="chip">Pesquisa Quantitativa</span>
+      <span class="chip">Data Driven</span>
+      <span class="chip">NPS · CSAT · CES</span>
+      <span class="chip">Gestão de Stakeholders</span>
+      <span class="chip">Facilitação de Workshops</span>
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <div class="section" id="projetos">
+    <div class="section-eyebrow">Projetos</div>
+    <h2>Estudos de caso</h2>
+    <p>Uma seleção de projetos de discovery e design de serviços conduzidos em contextos financeiros e de e-commerce, do mapeamento da jornada atual à priorização de oportunidades.</p>
+
+    <div class="case-grid">
+      <a href="investimentos.html" class="case-card">
+        <div class="case-body">
+          <div class="case-tag">Serviços financeiros</div>
+          <h3>Discovery: jornada de aplicação em investimentos</h3>
+          <p>Mapeamento da jornada digital e física de investimentos para reduzir insegurança do associado e priorizar o roadmap de autonomia digital.</p>
+          <div class="case-arrow">Ver case &rarr;</div>
+        </div>
+      </a>
+
+      <a href="credito-imobiliario.html" class="case-card">
+        <div class="case-body">
+          <div class="case-tag">Serviços financeiros</div>
+          <h3>Jornada de Crédito Imobiliário</h3>
+          <p>Estruturação da jornada em Service Blueprint, da visita à agência à assinatura contratual, para reduzir o tempo de análise documental.</p>
+          <div class="case-arrow">Ver case &rarr;</div>
+        </div>
+      </a>
+
+      <a href="credito-rural.html" class="case-card">
+        <div class="case-body">
+          <div class="case-tag">Serviços financeiros · Agro</div>
+          <h3>Discovery: propostas externas de crédito rural</h3>
+          <p>Mapeamento AS IS / TO BE da jornada de crédito rural com um ecossistema de parceiros externos: revendas, agrônomos e cooperativas.</p>
+          <div class="case-arrow">Ver case &rarr;</div>
+        </div>
+      </a>
+
+      <a href="trocas-devolucoes.html" class="case-card">
+        <div class="case-body">
+          <div class="case-tag">E-commerce</div>
+          <h3>Trocas e devoluções: redesenho do pós-venda</h3>
+          <p>Discovery da experiência de clientes, operação e logística para redesenhar o processo com foco em todos os stakeholders.</p>
+          <div class="case-arrow">Ver case &rarr;</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- EXPERIÊNCIA -->
+  <div class="section" id="experiencia">
+    <div class="section-eyebrow">Trajetória</div>
+    <h2>Experiência profissional</h2>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period">Out. 2023 a 2026</div>
+        <div class="tl-role">Service Designer <span>· Sicredi</span></div>
+        <div class="tl-desc">Discovery e Service Blueprint em jornadas de investimento e crédito imobiliário; co-liderança da migração de plataforma; facilitação de workshops de priorização com Produto e Tecnologia.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">Mar. 2022 a Jul. 2023</div>
+        <div class="tl-role">Service Designer <span>· Dafiti Group</span></div>
+        <div class="tl-desc">Redesenho do processo de trocas e devoluções (R$800 mil/ano projetados), redesenho da área "Minha Conta" do app e automação da validação de produtos sustentáveis.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">Nov. 2021 a Fev. 2022</div>
+        <div class="tl-role">Service Designer <span>· Bradesco Seguros</span></div>
+        <div class="tl-desc">Redesenho da jornada de sinistro com OCR e validação automatizada; evolução de produtos de previdência privada e canal de autoatendimento.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">Abr. 2021 a Out. 2021</div>
+        <div class="tl-role">Service Designer <span>· Algar Tech</span></div>
+        <div class="tl-desc">Aumento de 60% na retenção de chamados via autoatendimento; assessments estratégicos para clientes como Banco Next, O Boticário, Nespresso e Avon.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">Nov. 2015 a Abr. 2021</div>
+        <div class="tl-role">Analista de CX / Qualidade <span>· Sankhya Gestão de Negócios</span></div>
+        <div class="tl-desc">Criação da iniciativa "Sala do Cliente" e elevação do índice de satisfação de 86% para 95%; governança de NPS/CSAT e capacitação de 20 multiplicadores de cultura CX.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAÇÃO -->
+  <div class="section">
+    <div class="section-eyebrow">Formação</div>
+    <h2>Formação e certificações</h2>
+    <div class="two-col">
+      <ul class="list-plain">
+        <li><strong>MBA em Gestão de Projetos</strong> · ESAMC, 2016</li>
+        <li><strong>Administração e Gestão de Empresas</strong> · ESAMC, 2014</li>
+        <li><strong>Inglês</strong> · Básico</li>
+      </ul>
+      <ul class="list-plain">
+        <li><strong>Google AI Fundamentals</strong> · Coursera, 2026</li>
+        <li><strong>Design de Serviços</strong> · Alura, 2022</li>
+        <li><strong>Design Thinking</strong> · FIAP, 2022</li>
+        <li><strong>UX Research: entrevistas com equipes internas</strong> · Alura, 2021</li>
+        <li><strong>Fundamentos de UX</strong> · Alura, 2021</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTATO -->
+  <div class="section" id="contato">
+    <div class="contact-block">
+      <h2>Vamos conversar?</h2>
+      <p>Estou disponível para novas oportunidades e adoraria trocar uma ideia sobre o seu desafio de jornada e experiência do cliente.</p>
+      <div class="contact-cta">
+        <a href="mailto:joaomarcos92@hotmail.com" class="btn btn-primary">joaomarcos92@hotmail.com</a>
+        <a href="https://www.linkedin.com/in/joaomarcosribeiromarra" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    João Marcos Marra &nbsp;·&nbsp; Service Designer &nbsp;·&nbsp; São Paulo, SP &nbsp;·&nbsp; 2026
+  </div>
+
+</div>
+</body>
+</html>
